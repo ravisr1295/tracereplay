@@ -6,9 +6,10 @@ the log is one request; the replayer tries it, retries while the status is not
 
     python -m tracereplay.cli failures.jsonl --max-retries 2
 
-Use `--dry-run` to count what would be replayed, `--db results.sqlite3` to pick
-the store, and `--json` for machine readable output. Lines that fail to parse
-are reported on stderr and skipped.
+`--max-retries` counts extra attempts after the first try, so the example above
+allows three attempts per trace. Use `--dry-run` to count what would be
+replayed, `--db results.sqlite3` to pick the store, and `--json` for machine
+readable output. Lines that fail to parse are reported on stderr and skipped.
 
 Run the tests with `python -m unittest discover -s tests`.
 
